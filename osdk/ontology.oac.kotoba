@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-meti
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.metitradecompliancejpn.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-meti")
+  (:iri-base "https://itonami.cloud/ns/meti-trade-compliance-jpn#")
+
+  (class :meti-trade-compliance-jpn/ExportControlledItem
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/itemCode :meti-trade-compliance-jpn/controlCategory :meti-trade-compliance-jpn/riskLevel :meti-trade-compliance-jpn/classificationDate :meti-trade-compliance-jpn/isRestricted])
+    (:invariant "Every ExportControlledItem must have a controlCategory and riskLevel assigned before any RegulatoryFiling referencing it can be submitted.")
+    (:meaning "governor"))
+
+  (class :meti-trade-compliance-jpn/SubsidyProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/programCode :meti-trade-compliance-jpn/programName :meti-trade-compliance-jpn/budgetEnvelope :meti-trade-compliance-jpn/applicationDeadline :meti-trade-compliance-jpn/isActive])
+    (:invariant "A RegulatoryFiling targeting a SubsidyProgram can only be submitted if the associated OperatorEntity has an active certification from a Comp")
+    (:meaning "validator"))
+
+  (class :meti-trade-compliance-jpn/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/governorId :meti-trade-compliance-jpn/governorName :meti-trade-compliance-jpn/certificationLevel :meti-trade-compliance-jpn/lastAuditDate :meti-trade-compliance-jpn/isCertified])
+    (:invariant "AuditLedgerEntry records are append-only; once isImmutable is true, no subsequent mutation is permitted.")
+    (:meaning "ledger"))
+
+  (class :meti-trade-compliance-jpn/RegulatoryFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/filingId :meti-trade-compliance-jpn/filingType :meti-trade-compliance-jpn/submissionDate :meti-trade-compliance-jpn/processingDays :meti-trade-compliance-jpn/isApproved])
+    (:invariant "An OperatorEntity's iso3166Code must match the JPN parent code of the JPN-METI agency blueprint scope.")
+    (:meaning "scope"))
+
+  (class :meti-trade-compliance-jpn/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/ledgerEntryId :meti-trade-compliance-jpn/actionDescription :meti-trade-compliance-jpn/decisionOutcome :meti-trade-compliance-jpn/recordedAt :meti-trade-compliance-jpn/isImmutable])
+    (:invariant "A RegulatoryFiling transitions through submission → processing → approval/rejection; each transition must produce an AuditLedgerEntry.")
+    (:meaning "lifecycle"))
+
+  (class :meti-trade-compliance-jpn/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:meti-trade-compliance-jpn/DomainGovernedArtifact])
+    (:primary-key :meti-trade-compliance-jpn/entityId)
+    (:required [:meti-trade-compliance-jpn/entityId :meti-trade-compliance-jpn/operatorId :meti-trade-compliance-jpn/legalName :meti-trade-compliance-jpn/iso3166Code :meti-trade-compliance-jpn/incorporationDate :meti-trade-compliance-jpn/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An incorporated operator entity that engages with METI-regulated trade compliance services under the cloud-itonami framework."))
+
+  (relation :meti-trade-compliance-jpn/governorOverseesExportItem
+    (:from :meti-trade-compliance-jpn/ComplianceGovernor)
+    (:to :meti-trade-compliance-jpn/ExportControlledItem)
+    (:foreign-key :meti-trade-compliance-jpn/entityId))
+
+  (relation :meti-trade-compliance-jpn/operatorFilesRegulatoryFiling
+    (:from :meti-trade-compliance-jpn/OperatorEntity)
+    (:to :meti-trade-compliance-jpn/RegulatoryFiling)
+    (:foreign-key :meti-trade-compliance-jpn/entityId))
+
+  (relation :meti-trade-compliance-jpn/filingTargetsSubsidyProgram
+    (:from :meti-trade-compliance-jpn/RegulatoryFiling)
+    (:to :meti-trade-compliance-jpn/SubsidyProgram)
+    (:foreign-key :meti-trade-compliance-jpn/entityId))
+
+  (relation :meti-trade-compliance-jpn/filingGeneratesAuditEntry
+    (:from :meti-trade-compliance-jpn/RegulatoryFiling)
+    (:to :meti-trade-compliance-jpn/AuditLedgerEntry)
+    (:foreign-key :meti-trade-compliance-jpn/entityId))
+
+  (relation :meti-trade-compliance-jpn/governorCertifiesOperator
+    (:from :meti-trade-compliance-jpn/ComplianceGovernor)
+    (:to :meti-trade-compliance-jpn/OperatorEntity)
+    (:foreign-key :meti-trade-compliance-jpn/entityId))
+
+  (action :meti-trade-compliance-jpn/classify-export-controlled-item
+    (:target :meti-trade-compliance-jpn/ExportControlledItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign or update the FEFTA control category and risk level for an export-controlled item."))
+
+  (action :meti-trade-compliance-jpn/submit-regulatory-filing
+    (:target :meti-trade-compliance-jpn/RegulatoryFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and submit a new regulatory filing for export authorization or subsidy access."))
+
+  (action :meti-trade-compliance-jpn/approve-regulatory-filing
+    (:target :meti-trade-compliance-jpn/RegulatoryFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a regulatory filing as approved after compliance review."))
+
+  (action :meti-trade-compliance-jpn/record-audit-ledger-entry
+    (:target :meti-trade-compliance-jpn/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit record capturing a compliance decision or classification change."))
+
+  (action :meti-trade-compliance-jpn/certify-compliance-governor
+    (:target :meti-trade-compliance-jpn/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the certification status and level of a compliance governor entity."))
+
+)
