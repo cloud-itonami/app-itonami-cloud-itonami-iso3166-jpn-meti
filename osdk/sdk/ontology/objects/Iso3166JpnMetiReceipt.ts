@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryFiling } from './RegulatoryFiling.js';
+import type { Iso3166JpnMetiSchemeEntry } from './Iso3166JpnMetiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SubsidyProgram {
+export namespace Iso3166JpnMetiReceipt {
   export type PropertyKeys =
-    | 'applicationDeadline'
-    | 'budgetEnvelope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'programCode'
-    | 'programName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly targetedFiling: $SingleLinkAccessor<RegulatoryFiling>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnMetiSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationDeadline'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationDeadline: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BudgetEnvelope'
-     */
-    readonly budgetEnvelope: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace SubsidyProgram {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace SubsidyProgram {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramCode'
+     *   display name: 'ReceiptId'
      */
-    readonly programCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProgramName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly programName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SubsidyProgram {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SubsidyProgram, SubsidyProgram.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMetiReceipt, Iso3166JpnMetiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubsidyProgram.Props = keyof SubsidyProgram.Props,
-  > = $Osdk.Instance<SubsidyProgram, OPTIONS, K>;
+    K extends keyof Iso3166JpnMetiReceipt.Props = keyof Iso3166JpnMetiReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnMetiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubsidyProgram.Props = keyof SubsidyProgram.Props,
+    K extends keyof Iso3166JpnMetiReceipt.Props = keyof Iso3166JpnMetiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SubsidyProgram extends $ObjectTypeDefinition {
+export interface Iso3166JpnMetiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SubsidyProgram';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMetiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SubsidyProgram.ObjectSet;
-    props: SubsidyProgram.Props;
-    linksType: SubsidyProgram.Links;
-    strictProps: SubsidyProgram.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SubsidyProgram';
-    description: 'A METI-administered industrial-policy subsidy or grant scheme such as GX or DX-related programs.';
-    displayName: 'Subsidy / Grant Program';
+    objectSet: Iso3166JpnMetiReceipt.ObjectSet;
+    props: Iso3166JpnMetiReceipt.Props;
+    linksType: Iso3166JpnMetiReceipt.Links;
+    strictProps: Iso3166JpnMetiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnMetiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-METI.';
+    displayName: 'ISO3166-JPN-METI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface SubsidyProgram extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetedFiling: $ObjectMetadata.Link<RegulatoryFiling, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnMetiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationDeadline'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BudgetEnvelope'
-       */
-      budgetEnvelope: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface SubsidyProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface SubsidyProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramCode'
+       *   display name: 'ReceiptId'
        */
-      programCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramName'
+       *   display name: 'RepositoryAnchorId'
        */
-      programName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SubsidyProgram extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SubsidyProgram';
+    rid: 'ri.Iso3166JpnMetiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SubsidyProgram = {
+export const Iso3166JpnMetiReceipt = {
   type: 'object',
-  apiName: 'SubsidyProgram',
+  apiName: 'Iso3166JpnMetiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SubsidyProgram',
+    rid: 'ri.Iso3166JpnMetiReceipt',
   },
-} satisfies SubsidyProgram & { internalDoNotUseMetadata: { rid: string } } as SubsidyProgram;
+} satisfies Iso3166JpnMetiReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMetiReceipt;
